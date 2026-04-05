@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listagem de Notas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div class="topo">
+        <a href="/">Início</a>
+        <a href="/nota">Cadastrar</a>
+        <a href="/notas">Listar</a>
+    </div>
+
+    <div class="container">
+        <h2>Notas Fiscais cadastradas no Sistema</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NÚMERO</th>
+                    <th>FORNECEDOR</th>
+                    <th>DOCUMENTO</th>
+                    <th>VALOR</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="nota : ${notas}">
+                    <td th:text="${nota.id}"></td>
+                    <td th:text="${nota.numero}"></td>
+                    <td th:text="${nota.fornecedorNome}"></td>
+                    <td th:text="${nota.fornecedorDocumento}"></td>
+                    <td th:text="${nota.valor}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
